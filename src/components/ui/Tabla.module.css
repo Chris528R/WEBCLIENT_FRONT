@@ -1,0 +1,116 @@
+/* Tabla en tarjeta (Mis eventos, Pase de lista, Categorías).
+   Cada página define las columnas con style={{ gridTemplateColumns: '…' }} en .encabezado y .fila */
+.tabla {
+  overflow: hidden;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radio-l);
+  background: var(--neutral-0);
+}
+
+.encabezado,
+.fila {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.encabezado {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: var(--neutral-50);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.fila {
+  font-size: 13px;
+}
+
+.fila:last-of-type {
+  border-bottom: none;
+}
+
+.seleccionada {
+  background: var(--teal-50);
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-top: 1px solid var(--neutral-200);
+  font-size: 13px;
+  color: var(--neutral-600);
+}
+
+.celda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.principal {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.secundario {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.derecha {
+  justify-content: flex-end;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.iconoBoton {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radio-s);
+  background: var(--neutral-0);
+  color: var(--neutral-600);
+  cursor: pointer;
+}
+
+.iconoBoton:hover {
+  background: var(--neutral-50);
+  color: var(--navy-900);
+}
+
+.peligro {
+  color: var(--danger-600);
+}
+
+.peligro:hover {
+  color: var(--danger-600);
+  background: var(--danger-100);
+}
+
+.vacio {
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--neutral-600);
+}

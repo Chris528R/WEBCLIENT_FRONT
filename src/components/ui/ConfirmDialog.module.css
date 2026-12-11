@@ -1,0 +1,9 @@
+.icono {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--danger-100);
+  color: var(--danger-600);
+}

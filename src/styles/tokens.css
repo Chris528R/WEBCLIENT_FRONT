@@ -1,0 +1,55 @@
+/* Tokens de la guía de estilo de Figma (página "Fundamentos"). */
+:root {
+  /* Navy */
+  --navy-900: #0e2440;
+  --navy-700: #14365a;
+  --navy-500: #2b5573;
+  --navy-100: #e3ebf4;
+  /* Teal */
+  --teal-700: #0f7f8c;
+  --teal-500: #1aa9b8;
+  --teal-100: #d3f0f3;
+  --teal-50: #eef9fa;
+  /* Oro */
+  --gold-700: #9a7427;
+  --gold-500: #c9a24a;
+  --gold-100: #f7edd5;
+  --gold-50: #fbf5e6;
+  /* Estados */
+  --success-600: #1b8a50;
+  --success-100: #dff3e8;
+  --warning-600: #b87407;
+  --warning-100: #fcefd3;
+  --danger-600: #c93c3c;
+  --danger-100: #fbe5e5;
+  /* Neutros */
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f7fa;
+  --neutral-100: #edf1f6;
+  --neutral-200: #e1e7ef;
+  --neutral-300: #cbd4e0;
+  --neutral-400: #94a3b8;
+  --neutral-600: #5b6b7f;
+  --neutral-900: #0f1b2d;
+
+  /* Tipografía */
+  --font-titulos: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, sans-serif;
+
+  /* Radios */
+  --radio-s: 8px;
+  --radio-m: 10px;
+  --radio-l: 16px;
+  --radio-xl: 20px;
+  --radio-pill: 999px;
+
+  /* Sombras */
+  --sombra-tarjeta: 0 1px 2px rgb(15 27 45 / 5%), 0 6px 16px rgb(15 27 45 / 6%);
+  --sombra-elevada: 0 4px 8px rgb(15 27 45 / 6%), 0 24px 48px rgb(15 27 45 / 16%);
+
+  /* Degradado de portadas */
+  --degradado-marca: linear-gradient(135deg, var(--navy-900), var(--teal-500));
+
+  /* Medidas del layout */
+  --ancho-sidebar: 264px;
+}

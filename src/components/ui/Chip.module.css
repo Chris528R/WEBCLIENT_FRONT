@@ -1,0 +1,26 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radio-pill);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.teal { background: var(--teal-100); color: var(--teal-700); }
+.navy { background: var(--navy-100); color: var(--navy-700); }
+.oro { background: var(--gold-100); color: var(--gold-700); }
+.verde { background: var(--success-100); color: var(--success-600); }
+.ambar { background: var(--warning-100); color: var(--warning-600); }
+.rojo { background: var(--danger-100); color: var(--danger-600); }
+.gris { background: var(--neutral-100); color: var(--neutral-600); }

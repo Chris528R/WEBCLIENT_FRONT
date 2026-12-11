@@ -1,0 +1,89 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-texto);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--neutral-900);
+  background: var(--neutral-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-titulos);
+  color: var(--navy-900);
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--teal-700);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.texto-secundario {
+  color: var(--neutral-600);
+}
+
+.overline {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.tarjeta {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radio-l);
+  padding: 24px;
+}

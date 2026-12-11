@@ -1,0 +1,168 @@
+.pagina {
+  min-height: 100vh;
+  background: var(--neutral-0);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 80px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.enlaces {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.enlaces > a:first-child {
+  font-weight: 600;
+  color: var(--neutral-600);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 72px 80px 80px;
+  background: var(--neutral-50);
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  flex: 1;
+}
+
+.titulo {
+  max-width: 600px;
+  font-size: 52px;
+  line-height: 62px;
+  letter-spacing: -1px;
+}
+
+.bajada {
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--neutral-600);
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.ventajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-600);
+}
+
+.ventajas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ventajas svg {
+  color: var(--teal-500);
+}
+
+.arte {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 560px;
+  height: 500px;
+  flex-shrink: 0;
+  border-radius: 32px;
+  background: var(--degradado-marca);
+}
+
+.arte > img {
+  width: 360px;
+}
+
+.flotante {
+  position: absolute;
+  top: -22px;
+  right: -30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px 14px 16px;
+  border-radius: var(--radio-l);
+  background: var(--neutral-0);
+  box-shadow: var(--sombra-elevada);
+}
+
+.flotante div {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.flotante span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-700);
+}
+
+.como {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 72px 80px;
+}
+
+.comoTitulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radio-xl);
+}
+
+.pasoCabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 80px;
+  background: var(--navy-900);
+  color: var(--neutral-300);
+  font-size: 13px;
+}

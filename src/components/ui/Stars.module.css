@@ -1,0 +1,14 @@
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.llena { color: var(--gold-500); }
+.vacia { color: var(--neutral-300); }
+
+.boton {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}

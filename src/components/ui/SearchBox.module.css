@@ -1,0 +1,30 @@
+.caja {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 44px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radio-m);
+  background: var(--neutral-0);
+  color: var(--neutral-400);
+}
+
+.caja:focus-within {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px var(--teal-100);
+}
+
+.caja input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--neutral-900);
+  font-size: 15px;
+}
+
+.caja input::placeholder {
+  color: var(--neutral-400);
+}

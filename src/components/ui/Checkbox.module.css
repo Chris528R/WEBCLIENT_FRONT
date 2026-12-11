@@ -1,0 +1,16 @@
+.casilla {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 6px;
+  background: var(--neutral-0);
+  color: var(--neutral-0);
+}
+
+.marcada {
+  border-color: var(--navy-700);
+  background: var(--navy-700);
+}

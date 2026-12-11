@@ -1,0 +1,15 @@
+.barra {
+  width: 100%;
+  border-radius: var(--radio-pill);
+  background: var(--neutral-100);
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  border-radius: var(--radio-pill);
+}
+
+.normal { background: var(--teal-500); }
+.casi { background: var(--warning-600); }
+.lleno { background: var(--danger-600); }

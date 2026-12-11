@@ -1,0 +1,137 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.columnas {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fila {
+  display: flex;
+  gap: 16px;
+}
+
+.cupo {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.estado {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.etiqueta {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radio-m);
+  background: var(--neutral-0);
+}
+
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radio-pill);
+  background: var(--neutral-0);
+  color: var(--neutral-600);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.categoriaActiva {
+  border-color: var(--navy-100);
+  background: var(--navy-100);
+  color: var(--navy-700);
+}
+
+.insignias {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insignia {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--neutral-0);
+  text-align: left;
+  cursor: pointer;
+}
+
+.insigniaActiva {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+}
+
+.insigniaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  font-size: 13px;
+}
+
+.insigniaTexto strong {
+  font-size: 15px;
+  color: var(--neutral-900);
+}
+
+.previa {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 349px;
+  flex-shrink: 0;
+}

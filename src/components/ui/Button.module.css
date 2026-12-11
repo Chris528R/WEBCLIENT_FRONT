@@ -1,0 +1,97 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-m);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--teal-100);
+  outline-offset: 1px;
+}
+
+.m {
+  padding: 11px 20px;
+}
+
+.s {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.bloque {
+  width: 100%;
+}
+
+.primario {
+  background: var(--navy-700);
+  color: var(--neutral-0);
+}
+.primario:hover:not(:disabled) {
+  background: var(--navy-900);
+}
+
+.acento {
+  background: var(--teal-500);
+  color: var(--neutral-0);
+}
+.acento:hover:not(:disabled) {
+  background: var(--teal-700);
+}
+
+.secundario {
+  background: var(--neutral-0);
+  border-color: var(--neutral-300);
+  color: var(--navy-700);
+}
+.secundario:hover:not(:disabled) {
+  background: var(--neutral-50);
+}
+
+.peligro {
+  background: var(--danger-600);
+  color: var(--neutral-0);
+}
+.peligro:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.fantasma {
+  background: transparent;
+  color: var(--teal-700);
+}
+.fantasma:hover:not(:disabled) {
+  background: var(--teal-50);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

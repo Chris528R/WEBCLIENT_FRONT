@@ -1,0 +1,18 @@
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

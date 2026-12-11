@@ -1,0 +1,22 @@
+.tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.tab {
+  padding: 0 0 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--neutral-600);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activa {
+  border-bottom-color: var(--teal-500);
+  color: var(--navy-900);
+}

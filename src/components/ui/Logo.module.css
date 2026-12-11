@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icono {
+  object-fit: contain;
+}
+
+.texto {
+  font-family: var(--font-titulos);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.claro .bit { color: var(--navy-700); }
+.claro .acora { color: var(--teal-500); }
+.oscuro .bit,
+.oscuro .acora { color: var(--neutral-0); }

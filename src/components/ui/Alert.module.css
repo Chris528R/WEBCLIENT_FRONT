@@ -1,0 +1,18 @@
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radio-m);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.alerta svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.error { background: var(--danger-100); color: var(--danger-600); }
+.info { background: var(--teal-50); color: var(--teal-700); }
+.aviso { background: var(--warning-100); color: var(--warning-600); }

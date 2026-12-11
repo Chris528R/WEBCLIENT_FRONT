@@ -1,0 +1,38 @@
+.grupo {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--neutral-100);
+}
+
+.bloque {
+  display: flex;
+  width: 100%;
+}
+
+.bloque .opcion {
+  flex: 1;
+}
+
+.opcion {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--neutral-600);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.opcion:hover {
+  color: var(--navy-900);
+}
+
+.activa {
+  background: var(--neutral-0);
+  color: var(--navy-900);
+  box-shadow: var(--sombra-tarjeta);
+}
