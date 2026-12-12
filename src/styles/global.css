@@ -12,6 +12,12 @@ body {
   padding: 0;
 }
 
+/* Reserva siempre el espacio de la barra de desplazamiento:
+   así el ancho de la página no cambia cuando aparece o desaparece. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: var(--font-texto);
   font-size: 15px;

@@ -1,6 +1,7 @@
 .barra {
+  /* Buscador arriba y filtros debajo, siempre en el mismo lugar. */
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 16px;
-  flex-wrap: wrap;
 }
