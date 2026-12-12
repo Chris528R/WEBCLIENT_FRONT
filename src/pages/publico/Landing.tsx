@@ -59,8 +59,8 @@ export default function Landing() {
           <div className={styles.flotante}>
             <IconTile icono={Award} tono="oro" tamano={44} redondo />
             <div>
-              <strong>¡Insignia obtenida!</strong>
-              <span>Primer evento · +50 pts</span>
+              <strong>Gana insignias</strong>
+              <span>Cada asistencia suma puntos</span>
             </div>
           </div>
         </div>

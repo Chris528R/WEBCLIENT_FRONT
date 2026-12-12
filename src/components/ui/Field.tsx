@@ -1,4 +1,5 @@
-import { useId, type ComponentProps, type ReactNode } from 'react'
+import { useId, useState, type ComponentProps, type ReactNode } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import styles from './Field.module.css'
 
 interface CampoBase {
@@ -57,6 +58,35 @@ export function Textarea({ etiqueta, error, ayuda, className = '', ...props }: C
   return (
     <Envoltura id={id} etiqueta={etiqueta} error={error} ayuda={ayuda}>
       <textarea id={id} rows={4} className={`${styles.control} ${styles.area} ${error ? styles.conError : ''} ${className}`} aria-invalid={!!error} {...props} />
+    </Envoltura>
+  )
+}
+
+/** Contraseña con botón de ojo para mostrar u ocultar lo que se escribe. */
+export function PasswordInput({ etiqueta, error, ayuda, className = '', ...props }: CampoBase & Omit<ComponentProps<'input'>, 'type'>) {
+  const id = useId()
+  const [visible, setVisible] = useState(false)
+  return (
+    <Envoltura id={id} etiqueta={etiqueta} error={error} ayuda={ayuda}>
+      <div className={styles.conBoton}>
+        <input
+          id={id}
+          type={visible ? 'text' : 'password'}
+          className={`${styles.control} ${error ? styles.conError : ''} ${className}`}
+          aria-invalid={!!error}
+          {...props}
+        />
+        <button
+          type="button"
+          className={styles.ojo}
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+          aria-pressed={visible}
+          title={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        >
+          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+        </button>
+      </div>
     </Envoltura>
   )
 }

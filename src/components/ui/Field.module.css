@@ -62,3 +62,36 @@
   font-size: 12px;
   color: var(--neutral-600);
 }
+
+.conBoton {
+  position: relative;
+}
+
+.conBoton .control {
+  padding-right: 46px;
+}
+
+.ojo {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radio-s);
+  background: none;
+  color: var(--neutral-600);
+  cursor: pointer;
+}
+
+.ojo:hover {
+  background: var(--neutral-100);
+  color: var(--navy-900);
+}
+
+.ojo:focus-visible {
+  outline: 3px solid var(--teal-100);
+}

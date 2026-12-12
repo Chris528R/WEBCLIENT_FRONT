@@ -7,7 +7,7 @@ import { mensajeDeError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
 import { Alert } from '../../components/ui/Alert'
 import { Button } from '../../components/ui/Button'
-import { Input } from '../../components/ui/Field'
+import { Input, PasswordInput } from '../../components/ui/Field'
 import { rutaInicio } from '../../utils/rutas'
 import { AuthSplit } from './AuthSplit'
 import styles from './AuthSplit.module.css'
@@ -60,8 +60,8 @@ export default function Registro() {
           <Input etiqueta="Apellido" autoComplete="family-name" {...register('apellido')} error={errors.apellido?.message} />
         </div>
         <Input etiqueta="Correo" type="email" autoComplete="email" {...register('correo')} error={errors.correo?.message} />
-        <Input etiqueta="Contraseña" type="password" autoComplete="new-password" ayuda="Mínimo 8 caracteres." {...register('password')} error={errors.password?.message} />
-        <Input etiqueta="Confirmar contraseña" type="password" autoComplete="new-password" {...register('confirmar')} error={errors.confirmar?.message} />
+        <PasswordInput etiqueta="Contraseña" autoComplete="new-password" ayuda="Mínimo 8 caracteres." {...register('password')} error={errors.password?.message} />
+        <PasswordInput etiqueta="Confirmar contraseña" autoComplete="new-password" {...register('confirmar')} error={errors.confirmar?.message} />
         <Button type="submit" bloque cargando={isSubmitting}>
           Crear cuenta
         </Button>

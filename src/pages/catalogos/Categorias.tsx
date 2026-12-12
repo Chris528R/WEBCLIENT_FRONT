@@ -7,6 +7,7 @@ import { mensajeDeError } from '../../api/client'
 import { Alert } from '../../components/ui/Alert'
 import { Button } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
+import { ConfirmarSalida } from '../../components/ui/ConfirmarSalida'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Input, Textarea } from '../../components/ui/Field'
 import { IconTile } from '../../components/ui/IconTile'
@@ -38,8 +39,11 @@ export default function Categorias() {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<Datos>({ resolver: zodResolver(esquema), defaultValues: { nombre: '', descripcion: '' } })
+  // Acción pendiente (editar otra / limpiar) mientras se confirma descartar cambios.
+  const [pendiente, setPendiente] = useState<(() => void) | null>(null)
+  const conConfirmacion = (accion: () => void) => (isDirty ? setPendiente(() => accion) : accion())
 
   const visibles = useMemo(() => {
     const texto = busqueda.trim().toLowerCase()
@@ -90,7 +94,7 @@ export default function Categorias() {
                   </div>
                   <span className="texto-secundario">{c.descripcion || '—'}</span>
                   <div className={t.acciones}>
-                    <button className={t.iconoBoton} onClick={() => editar(c)} title="Editar" aria-label={`Editar ${c.nombre}`}>
+                    <button className={t.iconoBoton} onClick={() => conConfirmacion(() => editar(c))} title="Editar" aria-label={`Editar ${c.nombre}`}>
                       <Pencil size={16} />
                     </button>
                     <button className={`${t.iconoBoton} ${t.peligro}`} onClick={() => setPorBorrar(c)} title="Eliminar" aria-label={`Eliminar ${c.nombre}`}>
@@ -112,7 +116,7 @@ export default function Categorias() {
           <Textarea etiqueta="Descripción" {...register('descripcion')} />
           {guardar.error && <Alert tipo="error">{mensajeDeError(guardar.error)}</Alert>}
           <div className={styles.botones}>
-            <Button variante="secundario" bloque onClick={nueva}>
+            <Button variante="secundario" bloque onClick={() => conConfirmacion(nueva)}>
               {editando ? 'Cancelar' : 'Limpiar'}
             </Button>
             <Button type="submit" bloque cargando={guardar.isPending}>
@@ -122,6 +126,21 @@ export default function Categorias() {
           <Alert tipo="aviso">Una categoría que ya está asignada a eventos no se puede eliminar.</Alert>
         </form>
       </div>
+
+      <ConfirmarSalida activo={isDirty && !guardar.isPending} />
+      <ConfirmDialog
+        abierto={!!pendiente}
+        peligro
+        titulo="¿Descartar los cambios?"
+        mensaje="Tienes cambios sin guardar en el formulario de categoría."
+        textoConfirmar="Descartar"
+        textoCancelar="Seguir editando"
+        onConfirmar={() => {
+          pendiente?.()
+          setPendiente(null)
+        }}
+        onCancelar={() => setPendiente(null)}
+      />
 
       <ConfirmDialog
         abierto={!!porBorrar}

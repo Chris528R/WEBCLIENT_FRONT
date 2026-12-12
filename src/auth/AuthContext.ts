@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { LoginRequest, RegistroRequest, Rol, Usuario } from '../types'
+import type { LoginRequest, RegistroRequest, Usuario } from '../types'
 
 export interface AuthContextValue {
   usuario: Usuario | null
@@ -8,8 +8,6 @@ export interface AuthContextValue {
   login: (datos: LoginRequest) => Promise<Usuario>
   registro: (datos: RegistroRequest) => Promise<Usuario>
   logout: () => void
-  /** Solo en desarrollo: entra sin backend de login para avanzar con las pantallas. */
-  entrarDemo: (rol: Rol) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

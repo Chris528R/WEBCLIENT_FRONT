@@ -88,20 +88,6 @@
   font-weight: 600;
 }
 
-.demo {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px dashed var(--neutral-300);
-  border-radius: var(--radio-m);
-}
-
-.demoBotones {
-  display: flex;
-  gap: 10px;
-}
-
 @media (max-width: 1100px) {
   .panel {
     display: none;

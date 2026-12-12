@@ -36,12 +36,6 @@ En desarrollo no hace falta configurar CORS en el backend: el navegador le habla
 (`localhost:5173`) y Vite reenvía `/api` al backend. Al desplegar el front, el backend sí debe
 incluir la URL del front en `CORS_ALLOWED_ORIGINS`.
 
-## Modo demo
-
-Mientras no existan los endpoints de `/auth`, en `npm run dev` la pantalla de login muestra
-**Entrar como alumno** y **Entrar como organizador**. Crean una sesión falsa para navegar por las
-pantallas. No aparece en el build de producción.
-
 ## Estructura
 
 ```

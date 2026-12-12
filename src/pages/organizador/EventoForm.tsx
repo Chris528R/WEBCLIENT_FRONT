@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -11,6 +11,8 @@ import { BackLink } from '../../components/ui/BackLink'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { Chip } from '../../components/ui/Chip'
+import { ConfirmarSalida } from '../../components/ui/ConfirmarSalida'
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Input, Select, Textarea } from '../../components/ui/Field'
 import { InsigniaIcono } from '../../components/ui/InsigniaIcono'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -90,8 +92,15 @@ export default function EventoForm() {
     handleSubmit,
     control,
     reset,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<Datos>({ resolver: zodResolver(esquema), defaultValues: VACIO })
+  const [guardado, setGuardado] = useState(false)
+  const [porCancelar, setPorCancelar] = useState<Datos | null>(null)
+
+  // Al guardar se desactiva el aviso de "salir sin guardar" y luego se regresa a la lista.
+  useEffect(() => {
+    if (guardado) navigate('/organizador/eventos')
+  }, [guardado, navigate])
 
   useEffect(() => {
     if (existente.data) reset(aFormulario(existente.data))
@@ -102,7 +111,7 @@ export default function EventoForm() {
   if (id && existente.isPending) return <Spinner texto="Cargando evento…" />
   if (id && existente.error) return <Alert tipo="error">{mensajeDeError(existente.error)}</Alert>
 
-  const enviar = (d: Datos) =>
+  const guardarDatos = (d: Datos) =>
     guardar.mutate(
       {
         id,
@@ -114,8 +123,15 @@ export default function EventoForm() {
           fechaFin: desdeInputFechaHora(d.fechaFin),
         },
       },
-      { onSuccess: () => navigate('/organizador/eventos') },
+      { onSuccess: () => setGuardado(true) },
     )
+
+  // Pasar un evento a Cancelado afecta a todos los inscritos: se pide confirmación.
+  const enviar = (d: Datos) => {
+    const cancelaAhora = d.estado === 'CANCELADO' && existente.data?.estado !== 'CANCELADO'
+    if (cancelaAhora) setPorCancelar(d)
+    else guardarDatos(d)
+  }
 
   // Evento armado con lo que lleva el formulario, para la vista previa.
   const vistaPrevia: Evento = {
@@ -291,6 +307,22 @@ export default function EventoForm() {
           <Alert tipo="aviso">Los campos con * son obligatorios. El fin debe ser posterior al inicio y el cupo no puede ser negativo.</Alert>
         </aside>
       </div>
+
+      <ConfirmarSalida activo={isDirty && !guardado} />
+      <ConfirmDialog
+        abierto={!!porCancelar}
+        peligro
+        titulo="¿Cancelar este evento?"
+        mensaje={`"${porCancelar?.nombre}" quedará como Cancelado. Los alumnos ya no podrán inscribirse ni registrar su asistencia.`}
+        textoConfirmar="Sí, cancelar evento"
+        textoCancelar="No, regresar"
+        cargando={guardar.isPending}
+        onConfirmar={() => {
+          guardarDatos(porCancelar!)
+          setPorCancelar(null)
+        }}
+        onCancelar={() => setPorCancelar(null)}
+      />
     </form>
   )
 }

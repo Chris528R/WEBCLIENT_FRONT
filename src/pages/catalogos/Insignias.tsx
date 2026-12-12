@@ -44,8 +44,9 @@ export default function Insignias() {
     handleSubmit,
     reset,
     control,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<Datos>({ resolver: zodResolver(esquema), defaultValues: VACIO })
+  const [descartando, setDescartando] = useState(false)
   const iconoActual = useWatch({ control, name: 'icono' })
 
   const visibles = useMemo(() => {
@@ -62,7 +63,12 @@ export default function Insignias() {
     )
     setModal({ abierto: true, insignia })
   }
-  const cerrar = () => setModal({ abierto: false })
+  const cerrar = () => {
+    setDescartando(false)
+    setModal({ abierto: false })
+  }
+  // Cerrar el modal con cambios sin guardar pide confirmación.
+  const intentarCerrar = () => (isDirty ? setDescartando(true) : cerrar())
 
   const enviar = (d: Datos) =>
     guardar.mutate(
@@ -123,12 +129,12 @@ export default function Insignias() {
 
       <Modal
         abierto={modal.abierto}
-        onCerrar={cerrar}
+        onCerrar={intentarCerrar}
         titulo={modal.insignia ? 'Editar insignia' : 'Nueva insignia'}
         ancho={520}
         pie={
           <>
-            <Button variante="secundario" onClick={cerrar}>
+            <Button variante="secundario" onClick={intentarCerrar}>
               Cancelar
             </Button>
             <Button onClick={handleSubmit(enviar)} cargando={guardar.isPending}>
@@ -156,6 +162,17 @@ export default function Insignias() {
         </div>
         {guardar.error && <Alert tipo="error">{mensajeDeError(guardar.error)}</Alert>}
       </Modal>
+
+      <ConfirmDialog
+        abierto={descartando}
+        peligro
+        titulo="¿Descartar los cambios?"
+        mensaje="No has guardado esta insignia. Si cierras ahora se pierde lo que escribiste."
+        textoConfirmar="Descartar"
+        textoCancelar="Seguir editando"
+        onConfirmar={cerrar}
+        onCancelar={() => setDescartando(false)}
+      />
 
       <ConfirmDialog
         abierto={!!porBorrar}

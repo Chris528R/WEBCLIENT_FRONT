@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -8,6 +9,8 @@ import { Alert } from '../../components/ui/Alert'
 import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
+import { ConfirmarSalida } from '../../components/ui/ConfirmarSalida'
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Input } from '../../components/ui/Field'
 import { IconTile } from '../../components/ui/IconTile'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -34,6 +37,7 @@ export default function Perfil() {
   const { data: catalogo = [] } = useInsignias()
   const ganadas = useInsigniasUsuario(esAlumno ? usuario?.id : undefined)
   const { data: inscripciones = [] } = useMisInscripciones()
+  const [porConfirmar, setPorConfirmar] = useState<Datos | null>(null)
 
   const {
     register,
@@ -47,8 +51,14 @@ export default function Perfil() {
 
   if (!usuario) return null
 
-  const guardar = (datos: Datos) =>
+  const guardarDatos = (datos: Datos) =>
     actualizar.mutate({ id: usuario.id, datos }, { onSuccess: (u) => reset({ nombre: u.nombre, apellido: u.apellido, correo: u.correo }) })
+
+  // El correo es con lo que se inicia sesión: si cambia, se pide confirmación.
+  const guardar = (datos: Datos) => {
+    if (datos.correo.trim().toLowerCase() !== usuario.correo.toLowerCase()) setPorConfirmar(datos)
+    else guardarDatos(datos)
+  }
 
   const idsGanadas = new Set(ganadas.data?.insignias.map((i) => i.id))
   const fechaGanada = new Map(ganadas.data?.insignias.map((i) => [i.id, i.fechaObtencion]))
@@ -140,6 +150,20 @@ export default function Perfil() {
           </div>
         </form>
       </section>
+      <ConfirmarSalida activo={isDirty && !actualizar.isPending} />
+      <ConfirmDialog
+        abierto={!!porConfirmar}
+        titulo="¿Cambiar tu correo?"
+        mensaje={`A partir de ahora vas a iniciar sesión con ${porConfirmar?.correo}. Revisa que esté bien escrito.`}
+        textoConfirmar="Sí, cambiar correo"
+        textoCancelar="Revisar"
+        cargando={actualizar.isPending}
+        onConfirmar={() => {
+          guardarDatos(porConfirmar!)
+          setPorConfirmar(null)
+        }}
+        onCancelar={() => setPorConfirmar(null)}
+      />
     </>
   )
 }

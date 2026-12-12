@@ -1,11 +1,5 @@
-import type { Usuario } from '../types'
-
-// Guarda la sesión en localStorage para que sobreviva a recargar la página.
+// Guarda el token en localStorage para que la sesión sobreviva a recargar la página.
 const TOKEN_KEY = 'bitacora.token'
-const DEMO_USER_KEY = 'bitacora.demoUsuario'
-
-/** Token especial del modo demo (solo en desarrollo, sin backend de login). */
-export const DEMO_TOKEN = 'demo'
 
 function leer(key: string): string | null {
   try {
@@ -27,18 +21,9 @@ function escribir(key: string, value: string | null) {
 export const session = {
   getToken: () => leer(TOKEN_KEY),
   setToken: (token: string) => escribir(TOKEN_KEY, token),
-  getDemoUsuario: (): Usuario | null => {
-    const raw = leer(DEMO_USER_KEY)
-    if (!raw) return null
-    try {
-      return JSON.parse(raw) as Usuario
-    } catch {
-      return null
-    }
-  },
-  setDemoUsuario: (u: Usuario) => escribir(DEMO_USER_KEY, JSON.stringify(u)),
   clear: () => {
     escribir(TOKEN_KEY, null)
-    escribir(DEMO_USER_KEY, null)
+    // Limpia lo que dejó el antiguo modo demo, si existe.
+    escribir('bitacora.demoUsuario', null)
   },
 }
