@@ -1,0 +1,14 @@
+# Dependencias y build local (la imagen los genera de nuevo)
+node_modules/
+dist/
+
+# Variables de entorno locales (la URL de la API se define en el Dockerfile)
+.env
+.env.*
+
+# Archivos que no hacen falta dentro de la imagen
+.git/
+.vscode/
+*.md
+Dockerfile
+.dockerignore
