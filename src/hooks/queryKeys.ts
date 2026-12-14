@@ -9,6 +9,7 @@ export const queryKeys = {
   inscripcionesEvento: (idEvento: number) => ['inscripciones', 'evento', idEvento] as const,
   resenasEvento: (idEvento: number) => ['resenas', idEvento] as const,
   evidencias: (idInscripcion: number) => ['evidencias', idInscripcion] as const,
+  constancia: (idInscripcion: number) => ['constancias', idInscripcion] as const,
   categorias: ['categorias'] as const,
   insignias: ['insignias'] as const,
   insigniasUsuario: (idUsuario: number) => ['usuarios', idUsuario, 'insignias'] as const,

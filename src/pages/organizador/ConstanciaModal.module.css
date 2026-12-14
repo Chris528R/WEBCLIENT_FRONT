@@ -1,0 +1,107 @@
+.quien {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--neutral-50);
+}
+
+.quien div {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.quien strong {
+  font-size: 15px;
+}
+
+.archivo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+}
+
+.archivoTexto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.archivoTexto strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archivoTexto span {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.iconoBoton {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--neutral-600);
+  cursor: pointer;
+}
+
+.iconoBoton:hover {
+  background: var(--neutral-100);
+}
+
+.iconoBoton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.iconoPeligro {
+  color: var(--danger-600);
+}
+
+.zona {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px;
+  border: 1.5px dashed var(--neutral-300);
+  border-radius: 12px;
+  background: var(--neutral-50);
+  color: var(--teal-700);
+  text-align: center;
+  cursor: pointer;
+}
+
+.zona:hover {
+  border-color: var(--teal-500);
+}
+
+.zona strong {
+  color: var(--neutral-900);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.zona span {
+  font-size: 12px;
+  color: var(--neutral-600);
+}
+
+.archivoOculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

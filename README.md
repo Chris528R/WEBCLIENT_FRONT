@@ -61,13 +61,13 @@ src/
 | `/` | Landing | público |
 | `/login`, `/registro` | Iniciar sesión, Registro | público |
 | `/eventos` | Inicio (catálogo) | alumno |
-| `/eventos/:id` | Detalle del evento | alumno |
+| `/eventos/:id` | Detalle del evento (inscripción, evidencias, reseña y constancia de asistencia) | alumno |
 | `/mis-inscripciones` | Mis inscripciones | alumno |
 | `/perfil` | Mi perfil | alumno |
 | `/organizador` | Panel | organizador |
 | `/organizador/eventos` | Mis eventos | organizador |
 | `/organizador/eventos/nuevo` · `/:id/editar` | Crear / editar evento | organizador |
-| `/organizador/eventos/:id/pase-lista` | Pase de lista | organizador |
+| `/organizador/eventos/:id/pase-lista` | Pase de lista y constancias de asistencia (PDF) | organizador |
 | `/organizador/categorias` | Categorías | organizador |
 | `/organizador/insignias` | Insignias | organizador |
 | `/organizador/perfil` | Mi perfil | organizador |
