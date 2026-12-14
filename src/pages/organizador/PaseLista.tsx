@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Award, CircleCheck, Clock, Users, X } from 'lucide-react'
+import { Award, CircleCheck, Clock, FileText, Users, X } from 'lucide-react'
 import { esEndpointFaltante, mensajeDeError } from '../../api/client'
 import { ReviewList } from '../../components/eventos/ReviewList'
 import { Alert } from '../../components/ui/Alert'
@@ -24,6 +24,7 @@ import type { Asistencia, Inscripcion } from '../../types'
 import { ESTADO_EVENTO, ESTADO_INSCRIPCION } from '../../utils/estados'
 import { formatFecha, formatRango } from '../../utils/fechas'
 import { promedioResenas } from '../../utils/resenas'
+import { ConstanciaModal } from './ConstanciaModal'
 import boton from '../../components/ui/Button.module.css'
 import t from '../../components/ui/Tabla.module.css'
 import styles from './PaseLista.module.css'
@@ -56,6 +57,7 @@ export default function PaseLista() {
   const [seleccionada, setSeleccionada] = useState<Inscripcion | null>(null)
   const [metodo, setMetodo] = useState(METODOS[0].valor)
   const [resultado, setResultado] = useState<{ nombre: string; asistencia: Asistencia } | null>(null)
+  const [constanciaDe, setConstanciaDe] = useState<{ idInscripcion: number; nombre: string } | null>(null)
 
   const lista = useMemo(() => inscritos.data ?? [], [inscritos.data])
   const visibles = useMemo(() => {
@@ -179,9 +181,13 @@ export default function PaseLista() {
                     </div>
                     <div className={`${t.celda} ${t.derecha}`}>
                       {i.asistenciaRegistrada ? (
-                        <span className={styles.registrada}>
-                          <CircleCheck size={16} /> Registrada
-                        </span>
+                        <Button
+                          variante="secundario"
+                          tamano="s"
+                          onClick={() => setConstanciaDe({ idInscripcion: i.id, nombre: i.nombreUsuario })}
+                        >
+                          <FileText size={16} /> Constancia
+                        </Button>
                       ) : i.estado === 'CONFIRMADA' ? (
                         <Button variante="acento" tamano="s" onClick={() => abrir(i)}>
                           Registrar asistencia
@@ -265,9 +271,18 @@ export default function PaseLista() {
         abierto={!!resultado}
         onCerrar={() => setResultado(null)}
         pie={
-          <Button bloque onClick={() => setResultado(null)}>
-            Listo
-          </Button>
+          <>
+            <Button
+              variante="secundario"
+              onClick={() => {
+                setConstanciaDe({ idInscripcion: resultado!.asistencia.idInscripcion, nombre: resultado!.nombre })
+                setResultado(null)
+              }}
+            >
+              <FileText size={16} /> Subir constancia
+            </Button>
+            <Button onClick={() => setResultado(null)}>Listo</Button>
+          </>
         }
       >
         {resultado && (
@@ -294,6 +309,17 @@ export default function PaseLista() {
           </div>
         )}
       </Modal>
+
+      {/* Constancia de asistencia (PDF) */}
+      {constanciaDe && (
+        <ConstanciaModal
+          key={constanciaDe.idInscripcion}
+          idInscripcion={constanciaDe.idInscripcion}
+          nombreAlumno={constanciaDe.nombre}
+          nombreEvento={e.nombre}
+          onCerrar={() => setConstanciaDe(null)}
+        />
+      )}
     </>
   )
 }

@@ -292,3 +292,10 @@
 .iconoPeligro {
   color: var(--danger-600);
 }
+
+/* ---------- Constancia de asistencia ---------- */
+.botonesConstancia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

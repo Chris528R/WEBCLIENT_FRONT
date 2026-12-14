@@ -13,6 +13,7 @@ import { DIFICULTAD, ESTADO_EVENTO, MODALIDAD } from '../../utils/estados'
 import { formatFecha, formatHora } from '../../utils/fechas'
 import { estadoAlumno, inscripcionActiva } from '../../utils/inscripciones'
 import { AccionInscripcion } from './detalle/AccionInscripcion'
+import { ConstanciaCard } from './detalle/ConstanciaCard'
 import { EvidenciasCard } from './detalle/EvidenciasCard'
 import { ResenasCard } from './detalle/ResenasCard'
 import styles from './detalle/Detalle.module.css'
@@ -110,6 +111,7 @@ export default function DetalleEvento() {
 
         <aside className={styles.lateral}>
           <AccionInscripcion evento={evento} inscripcion={inscripcion} />
+          {inscripcion?.asistenciaRegistrada && <ConstanciaCard idInscripcion={inscripcion.id} />}
           {inscripcion && <EvidenciasCard idInscripcion={inscripcion.id} />}
         </aside>
       </div>
