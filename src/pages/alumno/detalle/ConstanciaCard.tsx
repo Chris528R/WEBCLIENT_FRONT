@@ -7,11 +7,20 @@ import { Button } from '../../../components/ui/Button'
 import { IconTile } from '../../../components/ui/IconTile'
 import { Spinner } from '../../../components/ui/Spinner'
 import { useConstancia } from '../../../hooks/useConstancias'
+import type { Constancia } from '../../../types'
 import { abrirEnPestana, formatTamano, guardarArchivo } from '../../../utils/archivos'
 import { formatFecha } from '../../../utils/fechas'
 import styles from './Detalle.module.css'
 
-/** Tarjeta lateral del alumno: ver o descargar la constancia de asistencia (PDF que sube el organizador). */
+/**
+ * Tarjeta lateral del alumno: ver o descargar la constancia de asistencia.
+ * Es el PDF que subió el organizador o, si no subió ninguno, la que genera el backend.
+ */
+function descripcion(c: Constancia): string {
+  if (c.generada || c.tamanoBytes === null || c.fechaSubida === null) return 'PDF · generada por BitAcora'
+  return `PDF · ${formatTamano(c.tamanoBytes)} · ${formatFecha(c.fechaSubida)}`
+}
+
 export function ConstanciaCard({ idInscripcion }: { idInscripcion: number }) {
   const { data: constancia, isPending, error } = useConstancia(idInscripcion)
   const [accion, setAccion] = useState<'ver' | 'descargar' | null>(null)
@@ -64,9 +73,7 @@ export function ConstanciaCard({ idInscripcion }: { idInscripcion: number }) {
             <IconTile icono={FileText} tono="teal" tamano={36} />
             <div className={styles.evidenciaTexto}>
               <strong title={constancia.nombreArchivo}>{constancia.nombreArchivo}</strong>
-              <span>
-                PDF · {formatTamano(constancia.tamanoBytes)} · {formatFecha(constancia.fechaSubida)}
-              </span>
+              <span>{descripcion(constancia)}</span>
             </div>
           </div>
           {aviso && <Alert tipo="error">{aviso}</Alert>}
