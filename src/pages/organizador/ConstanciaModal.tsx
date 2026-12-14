@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, FileText, Trash2, Upload } from 'lucide-react'
+import { Eye, FileBadge, FileText, Trash2, Upload } from 'lucide-react'
 import { constanciasApi } from '../../api/constancias.api'
 import { esEndpointFaltante, mensajeDeError } from '../../api/client'
 import { Alert } from '../../components/ui/Alert'
@@ -23,7 +23,8 @@ interface Props {
 }
 
 /**
- * Subir, reemplazar, ver o eliminar la constancia de asistencia (PDF) de un alumno.
+ * Constancia de asistencia de un alumno. Si el organizador no sube un PDF, el backend genera
+ * una predeterminada; aquí se puede ver, sustituir por un PDF propio, reemplazar o eliminar.
  * Se monta con key={idInscripcion} para que cada alumno empiece con el formulario limpio.
  */
 export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onCerrar }: Props) {
@@ -36,6 +37,7 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
   const [confirmandoBorrado, setConfirmandoBorrado] = useState(false)
 
   const actual = constancia.data
+  const subida = actual && !actual.generada ? actual : null
   const ocupado = subir.isPending || eliminar.isPending
   const faltaEndpoint = esEndpointFaltante(constancia.error)
 
@@ -56,14 +58,14 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
 
   const enviar = () => {
     if (!archivo) return
-    const reemplazo = !!actual
+    const reemplazo = !!subida
     subir.mutate(archivo, {
       onSuccess: () => {
         setArchivo(null)
         setExito(
           reemplazo
             ? 'Constancia reemplazada. Se avisó al alumno por correo.'
-            : 'Constancia subida. Se avisó al alumno por correo.',
+            : 'Constancia subida: sustituye a la predeterminada. Se avisó al alumno por correo.',
         )
       },
     })
@@ -71,14 +73,16 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
 
   const borrar = () =>
     eliminar.mutate(undefined, {
-      onSuccess: () => setExito('Constancia eliminada.'),
+      onSuccess: () => setExito('Constancia eliminada. El alumno recibirá la constancia predeterminada.'),
       onSettled: () => setConfirmandoBorrado(false),
     })
 
-  const ver = async () => {
+  const ver = async (cual: 'actual' | 'predeterminada') => {
     setAviso(null)
     try {
-      await abrirEnPestana(() => constanciasApi.archivo(idInscripcion))
+      await abrirEnPestana(() =>
+        cual === 'actual' ? constanciasApi.archivo(idInscripcion) : constanciasApi.predeterminada(idInscripcion),
+      )
     } catch (err) {
       setAviso(mensajeDeError(err))
     }
@@ -105,7 +109,7 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
               Cerrar
             </Button>
             <Button variante="acento" onClick={enviar} disabled={!archivo || faltaEndpoint} cargando={subir.isPending}>
-              <Upload size={16} /> {actual ? 'Reemplazar constancia' : 'Subir constancia'}
+              <Upload size={16} /> {subida ? 'Reemplazar constancia' : 'Subir constancia'}
             </Button>
           </>
         )
@@ -128,16 +132,35 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
         </Alert>
       )}
 
-      {actual && (
+      {actual?.generada && (
+        <div className={styles.archivo}>
+          <IconTile icono={FileBadge} tono="gris" tamano={36} />
+          <div className={styles.archivoTexto}>
+            <strong>Constancia predeterminada</strong>
+            <span>La genera BitAcora con los datos de la asistencia</span>
+          </div>
+          <button
+            className={styles.iconoBoton}
+            onClick={() => ver('actual')}
+            aria-label="Ver constancia predeterminada"
+            title="Ver constancia predeterminada"
+          >
+            <Eye size={18} />
+          </button>
+        </div>
+      )}
+
+      {subida && (
         <div className={styles.archivo}>
           <IconTile icono={FileText} tono="teal" tamano={36} />
           <div className={styles.archivoTexto}>
-            <strong title={actual.nombreArchivo}>{actual.nombreArchivo}</strong>
+            <strong title={subida.nombreArchivo}>{subida.nombreArchivo}</strong>
             <span>
-              PDF · {formatTamano(actual.tamanoBytes)} · subida el {formatFecha(actual.fechaSubida)}
+              PDF · {formatTamano(subida.tamanoBytes ?? 0)}
+              {subida.fechaSubida ? ` · subida el ${formatFecha(subida.fechaSubida)}` : ''}
             </span>
           </div>
-          <button className={styles.iconoBoton} onClick={ver} aria-label="Ver constancia" title="Ver constancia">
+          <button className={styles.iconoBoton} onClick={() => ver('actual')} aria-label="Ver constancia" title="Ver constancia">
             <Eye size={18} />
           </button>
           <button
@@ -151,11 +174,16 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
           </button>
         </div>
       )}
+      {subida && (
+        <button type="button" className={styles.enlace} onClick={() => ver('predeterminada')}>
+          Ver la constancia predeterminada
+        </button>
+      )}
       {actual === null && <p className="texto-secundario">Este alumno todavía no tiene constancia.</p>}
 
       {confirmandoBorrado ? (
         <Alert tipo="aviso">
-          ¿Eliminar la constancia de {nombreAlumno}? El alumno ya no podrá descargarla.
+          ¿Eliminar la constancia que subiste para {nombreAlumno}? El alumno recibirá la constancia predeterminada.
         </Alert>
       ) : (
         !faltaEndpoint && (
@@ -168,8 +196,17 @@ export function ConstanciaModal({ idInscripcion, nombreAlumno, nombreEvento, onC
             }}
           >
             <Upload size={24} />
-            <strong>{archivo ? archivo.name : actual ? 'Arrastra el nuevo PDF o haz clic' : 'Arrastra el PDF o haz clic'}</strong>
-            <span>Solo PDF · máx. 10 MB{actual ? ' · reemplaza la constancia actual' : ''}</span>
+            <strong>
+              {archivo
+                ? archivo.name
+                : subida
+                  ? 'Arrastra el nuevo PDF o haz clic'
+                  : 'Arrastra tu propio PDF o haz clic (opcional)'}
+            </strong>
+            <span>
+              Solo PDF · máx. 10 MB
+              {subida ? ' · reemplaza la constancia actual' : actual?.generada ? ' · sustituye a la predeterminada' : ''}
+            </span>
             <input
               type="file"
               accept="application/pdf,.pdf"
